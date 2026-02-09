@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Frequency Report Generator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f4f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            width: 350px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            font-size: 15px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 15px;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+            padding: 8px;
+        }
+
+        td {
+            padding: 8px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Frequency Report Generator</h2>
+
+        <p>Enter numbers separated by commas:</p>
+        <input type="text" id="numbers" placeholder="1,2,2,3,3,3">
+
+        <button onclick="generate()">Generate Report</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function generate() {
+            let input = document.getElementById("numbers").value;
+            let arr = input.split(",");
+
+            let freq = {};
+
+            for (let i = 0; i < arr.length; i++) {
+                let num = arr[i].trim();
+                if (freq[num]) {
+                    freq[num]++;
+                } else {
+                    freq[num] = 1;
+                }
+            }
+
+            let resultArr = [];
+
+            for (let key in freq) {
+                resultArr.push({ value: key, count: freq[key] });
+            }
+
+            // Selection Sort (descending)
+            for (let i = 0; i < resultArr.length; i++) {
+                let max = i;
+                for (let j = i + 1; j < resultArr.length; j++) {
+                    if (resultArr[j].count > resultArr[max].count) {
+                        max = j;
+                    }
+                }
+                let temp = resultArr[i];
+                resultArr[i] = resultArr[max];
+                resultArr[max] = temp;
+            }
+
+            let output = "<table><tr><th>Number</th><th>Frequency</th></tr>";
+
+            for (let i = 0; i < resultArr.length; i++) {
+                output += "<tr><td>" + resultArr[i].value + "</td><td>" + resultArr[i].count + "</td></tr>";
+            }
+
+            output += "</table>";
+
+            document.getElementById("result").innerHTML = output;
+        }
+    </script>
+
+</body>
+</html>
